@@ -1,0 +1,74 @@
+package org.example.repositorios;
+
+import org.example.conexion.Conexion;
+import org.example.modelos.Cuenta;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class RepoCuenta {
+
+    public void añadirCuentar(Cuenta cuenta) {
+        String sql = "INSERT INTO CUENTA (idcuenta, nombre, pass, iban, email, cantidad) values (?, ?, ?, ?, ?, ?)";
+        try(Connection conn = Conexion.conexion();
+            PreparedStatement pstmnt = conn.prepareStatement(sql)) {
+
+            pstmnt.setLong(1, cuenta.getIdCuenta());
+            pstmnt.setString(2, cuenta.getNombre());
+            pstmnt.setString(3, cuenta.getPass());
+            pstmnt.setString(4, cuenta.getIban());
+            pstmnt.setString(5,cuenta.getEmail());
+            pstmnt.setBigDecimal(6, cuenta.getCantidad());
+            pstmnt.executeUpdate();
+
+        }catch (SQLException sqle){
+            System.out.println(sqle.getErrorCode());
+        }
+    }
+
+    public List<Cuenta> tomarCuentas(){
+        List<Cuenta> listaCuentas = new ArrayList<>();
+
+        String sql = "SELECT * FROM CUENTA";
+        try(Connection conn = Conexion.conexion();
+            PreparedStatement pstmnt = conn.prepareStatement(sql);
+            ResultSet rset = pstmnt.executeQuery()){
+            while(rset.next()) {
+                Cuenta cu = Cuenta.builder().idCuenta(rset.getLong("idcuenta")).nombre(rset.getString("nombre"))
+                        .pass(rset.getString("pass")).iban(rset.getString("iban"))
+                        .email(rset.getString("email")).cantidad(rset.getBigDecimal("cantidad")).build();
+                listaCuentas.add(cu);
+            }
+        }catch (SQLException sqle){
+            System.out.println(sqle.getErrorCode());
+        }
+        return listaCuentas;
+    }
+
+    public Cuenta obtenerCuenta(Long id){
+        String sql ="SELECT C.* FROM CUENTA AS C WHERE C.idcuenta = ?";
+        try(Connection conn = Conexion.conexion();
+            PreparedStatement pstmnt = conn.prepareStatement(sql)){
+                pstmnt.setLong(1,id);
+                try(ResultSet rset = pstmnt.executeQuery()){
+                    return Cuenta.builder().idCuenta(rset.getLong("idcuenta")).nombre(rset.getString("nombre"))
+                            .pass(rset.getString("pass")).iban(rset.getString("iban"))
+                            .email(rset.getString("email")).cantidad(rset.getBigDecimal("cantidad")).build();
+            }
+        }catch (SQLException sqle){
+            System.out.println(sqle.getErrorCode());
+        }
+        return null;
+    }
+    public void eliminarCuenta(Long id){
+        String sql = "DELETE FROM CUENTA WHERE idcuenta = ?";
+        try(Connection conn = Conexion.conexion();
+            PreparedStatement pstmnt = conn.prepareStatement(sql)){
+            pstmnt.setLong(1, id);
+            pstmnt.executeUpdate();
+        }catch (SQLException sqle){
+            System.out.println(sqle.getErrorCode());
+        }
+    }
+}
