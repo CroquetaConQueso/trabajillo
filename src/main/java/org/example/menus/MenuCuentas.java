@@ -23,6 +23,7 @@ public class MenuCuentas {
     public void opcionesCuentas(){
         int respuestaSwi;
         do {
+            menu();
             System.out.print("Escoge una opción: ");
             respuestaSwi = entrada.nextInt();
 
@@ -31,7 +32,7 @@ public class MenuCuentas {
                     servicioCuenta.crearCuenta();
                     break;
                 case 2:
-                    //..
+                    servicioCuenta.modificarCuenta();
                     break;
                 case 3:
                     servicioCuenta.listarCuentas();
@@ -42,9 +43,18 @@ public class MenuCuentas {
                 case 5:
                     servicioCuenta.eliminarCuenta();
                     break;
+                case 6:
+                    System.out.println("Volviendo al menú principal...");
+                    break;
                 default:
                     System.err.println("Debes de introducir un valor encontrado en el menu");
             }
         }while (respuestaSwi != 6);
+    }
+
+    // Static method to match MenuPrincipal expectations
+    public static void opcionesCuenta(){
+        // This is a placeholder - the actual implementation will need proper dependency injection
+        System.err.println("Error: MenuCuentas.opcionesCuenta() needs to be called with proper dependencies");
     }
 }

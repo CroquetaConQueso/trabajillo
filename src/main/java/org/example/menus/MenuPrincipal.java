@@ -17,6 +17,7 @@ public class MenuPrincipal {
     public void opcionesMenu(){
         int respuestaSwi;
         do {
+            menu();
             System.out.print("Opción: ");
             respuestaSwi = entrada.nextInt();
 
@@ -29,6 +30,7 @@ public class MenuPrincipal {
                     break;
                 case 3:
                     System.out.println("Saliendo del programa...");
+                    break;
                 default:
                     System.err.println("Debes de introducir un valor encontrado en el menu");
             }
