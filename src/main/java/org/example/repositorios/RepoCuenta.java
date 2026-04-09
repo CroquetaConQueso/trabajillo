@@ -7,8 +7,16 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The type Repo cuenta.
+ */
 public class RepoCuenta {
 
+    /**
+     * Añadir cuentar.
+     *
+     * @param cuenta the cuenta
+     */
     public void añadirCuentar(Cuenta cuenta) {
         String sql = "INSERT INTO CUENTA (idcuenta, nombre, pass, iban, email, cantidad) values (?, ?, ?, ?, ?, ?)";
         try(Connection conn = Conexion.conexion();
@@ -27,6 +35,11 @@ public class RepoCuenta {
         }
     }
 
+    /**
+     * Tomar cuentas list.
+     *
+     * @return the list
+     */
     public List<Cuenta> tomarCuentas(){
         List<Cuenta> listaCuentas = new ArrayList<>();
 
@@ -46,6 +59,12 @@ public class RepoCuenta {
         return listaCuentas;
     }
 
+    /**
+     * Obtener cuenta cuenta.
+     *
+     * @param id the id
+     * @return the cuenta
+     */
     public Cuenta obtenerCuenta(Long id){
         String sql ="SELECT C.* FROM CUENTA AS C WHERE C.idcuenta = ?";
         try(Connection conn = Conexion.conexion();
@@ -61,6 +80,12 @@ public class RepoCuenta {
         }
         return null;
     }
+
+    /**
+     * Eliminar cuenta.
+     *
+     * @param id the id
+     */
     public void eliminarCuenta(Long id){
         String sql = "DELETE FROM CUENTA WHERE idcuenta = ?";
         try(Connection conn = Conexion.conexion();
