@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * The type Repo cuenta.
  */
-public class RepoCuenta {
+public class RepoCuenta implements Repositorio<Cuenta> {
 
     /**
      * Añadir cuentar.
@@ -71,9 +71,11 @@ public class RepoCuenta {
             PreparedStatement pstmnt = conn.prepareStatement(sql)){
                 pstmnt.setLong(1,id);
                 try(ResultSet rset = pstmnt.executeQuery()){
-                    return Cuenta.builder().idCuenta(rset.getLong("idcuenta")).nombre(rset.getString("nombre"))
-                            .pass(rset.getString("pass")).iban(rset.getString("iban"))
-                            .email(rset.getString("email")).cantidad(rset.getBigDecimal("cantidad")).build();
+                    if(rset.next()){
+                        return Cuenta.builder().idCuenta(rset.getLong("idcuenta")).nombre(rset.getString("nombre"))
+                                .pass(rset.getString("pass")).iban(rset.getString("iban"))
+                                .email(rset.getString("email")).cantidad(rset.getBigDecimal("cantidad")).build();
+                    }
             }
         }catch (SQLException sqle){
             System.out.println(sqle.getErrorCode());
@@ -95,5 +97,26 @@ public class RepoCuenta {
         }catch (SQLException sqle){
             System.out.println(sqle.getErrorCode());
         }
+    }
+
+    // Interface methods implementation
+    @Override
+    public List<Cuenta> listar() {
+        return tomarCuentas();
+    }
+
+    @Override
+    public Cuenta porId(Long id) {
+        return obtenerCuenta(id);
+    }
+
+    @Override
+    public void guardar(Cuenta cuenta) {
+        añadirCuentar(cuenta);
+    }
+
+    @Override
+    public void eliminar(Long id) {
+        eliminarCuenta(id);
     }
 }

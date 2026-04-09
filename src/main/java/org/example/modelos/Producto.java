@@ -17,4 +17,5 @@ public class Producto {
     private String nombre;
     private BigDecimal precio;
     private Date fechaRegistro;
+    private Categoria categoria;
 }
